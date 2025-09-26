@@ -1,0 +1,116 @@
+import type { User, Swap } from "./types";
+import { placeholderImages } from "./placeholder-images";
+
+const findImage = (id: string) => placeholderImages.find(img => img.id === id)?.imageUrl || '';
+
+export const users: User[] = [
+  {
+    id: "user-1",
+    name: "Alice Johnson",
+    email: "alice@example.com",
+    avatarUrl: findImage('user-1'),
+    location: "Greenwood Park",
+    distance: 2.5,
+    rating: 4.8,
+    reviews: 15,
+    offeredSkills: ["Home Baking", "Gardening", "Pet Sitting"],
+    neededSkills: ["Basic Plumbing", "Guitar Lessons"],
+  },
+  {
+    id: "user-2",
+    name: "Bob Williams",
+    email: "bob@example.com",
+    avatarUrl: findImage('user-2'),
+    location: "Oakside",
+    distance: 4.1,
+    rating: 4.5,
+    reviews: 8,
+    offeredSkills: ["Basic Plumbing", "Furniture Assembly", "Tech Support"],
+    neededSkills: ["Cooking Lessons", "Dog Walking"],
+  },
+  {
+    id: "user-3",
+    name: "Charlie Brown",
+    email: "charlie@example.com",
+    avatarUrl: findImage('user-3'),
+    location: "Maple Grove",
+    distance: 1.2,
+    rating: 5.0,
+    reviews: 22,
+    offeredSkills: ["Guitar Lessons", "Photography", "Dog Walking"],
+    neededSkills: ["Gardening", "Bike Repair"],
+  },
+  {
+    id: "user-4",
+    name: "Diana Miller",
+    email: "diana@example.com",
+    avatarUrl: findImage('user-4'),
+    location: "Willow Creek",
+    distance: 8.9,
+    rating: 4.7,
+    reviews: 11,
+    offeredSkills: ["Cooking Lessons", "Yoga Instruction", "Event Planning"],
+    neededSkills: ["Tech Support", "Pet Sitting"],
+  },
+  {
+    id: "user-5",
+    name: "Ethan Davis",
+    email: "ethan@example.com",
+    avatarUrl: findImage('user-5'),
+    location: "Pine Ridge",
+    distance: 15.3,
+    rating: 4.2,
+    reviews: 5,
+    offeredSkills: ["Bike Repair", "Graphic Design", "Writing & Editing"],
+    neededSkills: ["Home Baking", "Yoga Instruction"],
+  },
+];
+
+export const currentUser = users[0];
+
+export const swaps: Swap[] = [
+  {
+    id: "swap-1",
+    skill: "Tech Support",
+    provider: users[1],
+    requester: users[3],
+    status: "completed",
+    date: "2024-05-10",
+    rating: 5,
+    comment: "Bob was super helpful and fixed my laptop quickly!",
+  },
+  {
+    id: "swap-2",
+    skill: "Gardening",
+    provider: users[0],
+    requester: users[2],
+    status: "completed",
+    date: "2024-05-18",
+    rating: 5,
+    comment: "Alice has a real green thumb! My garden looks amazing.",
+  },
+  {
+    id: "swap-3",
+    skill: "Dog Walking",
+    provider: users[2],
+    requester: users[1],
+    status: "in-progress",
+    date: "2024-05-22",
+  },
+  {
+    id: "swap-4",
+    skill: "Yoga Instruction",
+    provider: users[3],
+    requester: currentUser,
+    status: "pending",
+    date: "2024-05-25",
+  },
+   {
+    id: "swap-5",
+    skill: "Pet Sitting",
+    provider: currentUser,
+    requester: users[3],
+    status: "completed",
+    date: "2024-04-12",
+  },
+];
